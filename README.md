@@ -16,12 +16,14 @@ I know, I know. People hate AI. But seriously, the day I realized I could just a
 
 ## The Apps
 
-The apps are not released yet. This repository will collect the research and documentation behind them as it is written up, and the apps
-will be released when they are ready.
+QEngine Beta is out, but it's only the Mac version for now. QForge is coming soon, along with a windows versions. They were developed on the Mac, so I'm not positive the windows versions will be signed, but the Mac versions are and will be. 
 
 - **QEngine**
-  This is the player. It emulates the hardware of a QuadraSynth or QS model, and it works pretty well. It won't come with card
-  images, sample ROM or firmware ROM files, but it can load them. The goal is to emulate everything, though instead of forcing you to program from a copy of the actual front panel of your hardware, it has a well-organized edit screen and a full library and patch manager. It can be used as a software instrument, as an editor and patch manager for your hardware, or both. The feature list is pretty extensive, and the plan is to run it on Mac, Windows, possibly Linux, and iPad. The macOS and iPadOS versions are nearly finished.
+  This is the player, editor and librarian all in one. It emulates the hardware of a QuadraSynth or QS model, and it works pretty well. The goal is to emulate everything, though instead of forcing you to program from a copy of the actual front panel of your hardware, it has a well-organized edit screen and a full library and patch manager. It can be used as a software instrument, as an editor and patch manager for your hardware, or both. The feature list is pretty extensive, and the plan is to run it on Mac, Windows, possibly Linux, and iPad. The macOS is out in beta.
+
+Firmware images are fairly easy to find, and 6.1 or 8.1 is recommended. SROMS are out there but are likely hard to find. If you have QS .1 series keyboard or QSR (.2 hardware won't do it) and a spare RAM or ROM sound card, QEngine can use a little known trick to pull SROMS from your hardware so you don't have to hunt them down. This can take an hour per chip and there are two chips, so you'll want to keep that in mind.
+
+<A href="https://github.com/peatlabs/project-q/releases">Get QEngine Beta for Mac (DMG)</a>
 
 <a href="images/qengine-one-card.png"><img src="images/qengine-one-card.png" width="400" alt="QEngine playing the Sanctuary card"></a>
 <a href="images/qengine-two-cards.png"><img src="images/qengine-two-cards.png" width="400" alt="QEngine with two cards stacked"></a>
@@ -46,7 +48,7 @@ The MIDI test is offline for now while it moves to its new home. It will be back
 
 ## Deep documentation is coming
 
-Do you want to mess with this data and make your own projects? Go to it. Everything that can be documented will be, and it will be posted. This isn't a private thing I won't share; I want it all out there. And by all means, if you have data, share it with us!
+Do you want to mess with this data and make your own projects? Go for it. Everything that can be documented will be, and it will be posted. This isn't a private thing I won't share; I want it all out there. And by all means, if you have data, share it with us!
 
 Here are a few things that are coming:
 
