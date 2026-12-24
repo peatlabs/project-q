@@ -1,0 +1,64 @@
+name: QEngine beta report
+description: Something wrong, odd or missing in the QEngine beta
+title: "[Beta] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing QEngine. The quickest way to fill in the details below is **Help › Copy System Details** in QEngine, then paste it in the box for it.
+
+        Please don't attach firmware or sample ROM files: they're Alesis's copyright and will be removed.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw or heard. Screenshots or a short recording help.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: What should have happened, or what the keyboard does.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen again
+      description: If you know them. "It happened once" is useful too.
+      placeholder: |
+        1. Load the card...
+        2. Choose the program...
+        3. Play...
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where in QEngine
+      options:
+        - Playing / sound
+        - Effects
+        - Cards and card slots
+        - Library and banks
+        - Program or mix editing
+        - Keyboard connection (MIDI, sending and receiving)
+        - Audio Unit plug-in
+        - Setup (firmware, sample ROM, folders)
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: System details
+      description: Paste from Help › Copy System Details (QEngine version, macOS, the Mac, engine, keyboard).
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: keyboard
+    attributes:
+      label: Your keyboard, if one is connected
+      description: Model and firmware version, for example "QS8.1, firmware 1.00", and the MIDI interface you use.
+  - type: textarea
+    id: anything-else
+    attributes:
+      label: Anything else
