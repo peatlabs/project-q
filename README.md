@@ -44,7 +44,7 @@ Firmware images are fairly easy to find, and 6.1 or 8.1 is recommended. SROMS ar
 
 ## How you can help us now: the MIDI test
 
-If you have an Alesis QS or QuadraSynth, keyboard or rack, you can help Project Q work with more models. **[Run the QS MIDI Test](https://peatlabs.dev/qs-midi-test.html)** in Chrome or Edge with your unit connected over MIDI. Its tests only listen and read: nothing is written to your unit, and nothing on it is changed or erased. When you're done, send the results with one click, or save them to a file.
+If you have an Alesis QS or QuadraSynth, keyboard or rack, you can help Project Q work with more models. **[Run the QS MIDI Test](https://peatlabs.dev/qs-midi-test/)** in Chrome or Edge with your unit connected over MIDI. Its tests only listen and read: nothing is written to your unit, and nothing on it is changed or erased. When you're done, send the results with one click, or save them to a file.
 
 ## Deep documentation is coming
 
