@@ -101,6 +101,21 @@ All other wires, on both sides, stay unconnected. Insulate each one separately.
 
 The keyboard only talks when the computer raises its handshake line (pin 2, "Return"). QEngine will do that for you. That's why the RTS and CTS wires matter: a cable with only data and ground won't work.
 
+## Is serial faster than MIDI?
+
+Only a little, and only at 38,400. Old forum posts say serial loads take half the time. Our measurements don't support that.
+
+We read the same 128 KB card sector from a QSR both ways (December 2026):
+
+| Route | Speed | Time |
+|---|---|---|
+| MIDI (a USB MIDI interface) | 31,250 baud | 50.1 s |
+| Serial (Belkin F5U103) | 38,400 baud | 41.4 s |
+
+Both reads returned exactly the same data. Serial was about 18% faster, which is simply the higher speed: 31,250 ÷ 38,400 is 0.81. At **PC 31.25K** (the Keyspan, or an FTDI cable at that setting), serial runs at MIDI's own speed and is no faster.
+
+Writing a card gains even less, because the card's own erase and programming time is the same either way. Serial's real advantage is that you don't need a MIDI interface.
+
 ## Sources
 
 - QS7.1/QS8.1 and QS8 manuals (direct computer link, Global I/O) and the QS service manual (serial port tables).
