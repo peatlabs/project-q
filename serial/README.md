@@ -12,7 +12,7 @@ This page tells you what to buy, or how to make it.
 
 | Adapter | Cable you need | Keyboard's I/O setting | Tested |
 |---|---|---|---|
-| **Keyspan USA-28XG** (two round ports) | Crossed mini-DIN-8 cable | **PC 31.25K** | Yes, on a QSR, port 1 |
+| **Keyspan USA-28XG** (two round ports) | Crossed mini-DIN-8 cable | **PC 31.25K** | Yes, on a QSR, either port |
 | **Belkin F5U103** (one round and one 9-pin port) | Crossed mini-DIN-8 cable, in the **round** port | **PC 38.4K** (this adapter can't run at 31,250) | Yes, on a QSR |
 | **FTDI FT232R** USB to RS-232 (DB9 plug) | A home-made DB9 to mini-DIN-8 cable | **PC 31.25K** | Yes, on a QS and a QSR |
 
@@ -38,6 +38,14 @@ The keyboard, the Keyspan and the Belkin's round port all use the same 8-pin min
 You need a **mini-DIN-8 male to mini-DIN-8 male cable that is crossed** (also called "null-modem"). Apple's own version is the **System Peripheral-8 Cable, part M0187**, which came with Macs of the late 1980s for the ImageWriter II printer and the Apple Personal Modem. This is the cable the QS manuals mean when they say "any standard Mac DIN-8 cable".
 
 ![Crossed mini-DIN-8 cable: 1 to 2, 2 to 1, 3 to 5, 5 to 3, 6 to 8, 8 to 6, 4 and 7 straight](images/crossed-cable.svg)
+
+**What to look for when buying.** Many listings, including ones called "ImageWriter II printer cable" or "Mac printer cable", don't say how they're wired. Treat those as unknown: they may be straight. In order of safety:
+
+1. A cable whose listing says **crossed** or **null-modem**, or shows the pinout (pin 3 to pin 5).
+2. An original Apple **System Peripheral-8 cable (M0187, part 590-0552)**, identified by its part number.
+3. Anything else only if you're ready to check it with a meter when it arrives, and to rewire it if it's straight (see below).
+
+If a listing doesn't say, ask the seller to check pin 3 to pin 5 before you buy.
 
 **Check a cable before you rely on it.** Sellers don't always say how a cable is wired, and some sell straight ones. With a multimeter on continuity, touch pin 3 at one end:
 
