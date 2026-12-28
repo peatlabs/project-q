@@ -201,6 +201,7 @@ function bindPorts() {
 const MODELS = { 0x01: ["QuadraSynth Plus Piano", "keyboard"], 0x02: ["S4 Plus", "rack"], 0x03: ["QS6", "keyboard"], 0x04: ["QS8", "keyboard"],
                  0x05: ["QS7", "keyboard"], 0x06: ["QSR", "rack"], 0x0D: ["QS6.1", "keyboard"], 0x0E: ["QS7.1", "keyboard"], 0x0F: ["QS8.1", "keyboard"] };
 let modelName = "an Alesis unit";
+let modelCode = null;   // the device inquiry's model code, when the unit gave one
 
 $("inquire").onclick = async () => {
   if (!input || !output) { $("inqStatus").innerHTML = '<span class="bad">Choose both ports first.</span>'; return; }
@@ -228,8 +229,10 @@ $("inquire").onclick = async () => {
 
 function showUnit(d) {
   $("unit").hidden = false;
+  modelCode = null;
   if (!d) { modelName = "an unknown unit"; $("unitText").innerHTML = "<b>Connected</b> (the unit did not say what it is)."; setKind(null); return; }
   const member = d[10] | (d[11] << 7);
+  modelCode = member;
   const ver = d.length >= 16 ? String.fromCharCode(d[12], d[13]) + "." + String.fromCharCode(d[14], d[15]) : "?";
   const known = MODELS[member];
   modelName = known ? known[0] : `an Alesis QS-family unit (model code ${member})`;
@@ -252,7 +255,7 @@ const TESTS = [
   { id: "global", title: "Global settings", time: "a few seconds",
     desc: "Reads the global settings (MIDI channel, Program Select, tuning and the rest)." },
   { id: "card", title: "Card-slot check", time: "a few seconds",
-    desc: "Some models answer a card-read request with a piece of their built-in sound memory. This reads one small block and keeps only its first 32 bytes, enough to tell. Your sound memory is not copied. Any card in the slot helps (a sound card or a RAM card; switch the unit off to insert it). No card? Run it anyway." },
+    desc: "Some models answer a card-read request with a piece of their built-in sound memory. This reads one small block and keeps only its first 32 bytes, enough to tell. Your sound memory is not copied. Any card in the slot helps (a sound card or a RAM card; switch the unit off to insert it). No card? Run it anyway. Results from an original QS6 are especially wanted." },
   { id: "user", title: "Your own sounds", time: "about 30 seconds",
     desc: "Reads the user memory: the 128 user programs, 100 mixes and 128 effects (the same as a backup)." },
   { id: "panel", title: "What the front panel sends", time: "2–3 minutes, at the keyboard", keyboardOnly: true,
@@ -367,8 +370,13 @@ const RUN = {
     const first = unpack(Array.from(d.slice(8, 8 + 1171)), 1024).slice(0, 32);
     const text = String.fromCharCode(...first.map(b => (b >= 32 && b < 127 ? b : 46)));
     const rom = first[0] === 0x00 && first[1] === 0x80 && first[2] === 0x00 && first[3] === 0x00 && text.includes("ROM");
-    return { status: "done", summary: rom ? "Your unit answers with its built-in sound memory (only 32 bytes kept)." : "The answer is the card's own data, not the built-in sound memory (only 32 bytes kept).",
-             lines: [`answer: block, ROM signature ${rom ? "yes" : "no"}`, `first 32 bytes: ${hex(first)}`, `as text: ${text}`] };
+    // Without the QS7/QS8 sound set's signature the answer may still be built-in sound memory in another layout (the original QS6 has its own
+    // sound set, and its firmware reads the same way), or the card's own data: we can't tell here, so ask for the result instead of guessing.
+    const qs6 = modelCode === 0x03;
+    const summary = rom ? "Your unit answers with its built-in sound memory (only 32 bytes kept)."
+      : "Your unit answered with data we don't recognise yet (only 32 bytes kept). Please send us the results: they tell us whether it is the built-in sound memory." + (qs6 ? " Results from an original QS6 are especially wanted." : "");
+    return { status: "done", summary,
+             lines: [`answer: block, ROM signature ${rom ? "yes" : "no (not the QS7/QS8 sound set's)"}`, `first 32 bytes: ${hex(first)}`, `as text: ${text}`] };
   },
 
   async user(u) {
